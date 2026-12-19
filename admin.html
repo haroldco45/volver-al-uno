@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Panel · UNO 12 · Volver al Uno</title>
+  <meta name="theme-color" content="#075363">
+  <link rel="icon" href="icon-192.png">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body { background: #eef3f2; }
+    .adm-top { background: var(--azul); color: var(--marfil); padding: calc(18px + env(safe-area-inset-top)) 22px 22px; }
+    .adm-top .marca { color: var(--marfil); }
+    .adm-top h1 { font-weight: 300; font-size: 1.6rem; margin-top: 8px; }
+    .adm-top p { opacity: .8; font-size: .85rem; }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 22px 16px 80px; }
+    .card { background: #fff; border-radius: 18px; padding: 20px; box-shadow: 0 10px 30px -22px rgba(4,50,60,.6); margin-bottom: 18px; }
+    .card h2 { font-weight: 500; font-size: 1.05rem; color: var(--azul); margin-bottom: 4px; }
+    .card .ayuda { font-size: .8rem; color: var(--suave); margin-bottom: 12px; }
+    label { display: block; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--petroleo); margin: 14px 0 6px; }
+    input[type=text], input[type=password], input[type=tel], textarea { width: 100%; border: 1px solid #cfdcdc; border-radius: 12px; padding: 11px 13px; font: inherit; font-size: .92rem; background: #fbfcfc; color: var(--tinta); }
+    textarea { min-height: 120px; resize: vertical; line-height: 1.5; }
+    input:focus, textarea:focus { outline: 2px solid var(--dorado); border-color: transparent; }
+    .dia-adm { display: grid; grid-template-columns: 110px 1fr; gap: 16px; align-items: start; }
+    .dia-adm .foto { width: 110px; height: 138px; border-radius: 14px; object-fit: cover; background: #dde; }
+    .dia-adm h3 { font-weight: 500; font-size: 1.05rem; color: var(--tinta); }
+    .dia-adm .sub { font-size: .82rem; color: var(--suave); }
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+    .chip { font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; padding: 4px 9px; border-radius: 99px; background: #eef3f2; color: var(--suave); }
+    .chip.ok { background: var(--petroleo); color: #fff; }
+    .chip.warn { background: #f4e7c6; color: #6b5313; }
+    .slot { border: 1px dashed #b8cccc; border-radius: 14px; padding: 12px 14px; margin-top: 10px; }
+    .slot b { font-size: .85rem; color: var(--azul); }
+    .slot small { display: block; color: var(--suave); font-size: .75rem; margin: 2px 0 8px; }
+    .slot audio { width: 100%; margin-top: 8px; }
+    .fila { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .mini { background: var(--azul); color: #fff; border: 0; border-radius: 99px; padding: 8px 14px; font-size: .78rem; font-weight: 500; }
+    .mini.gold { background: var(--dorado); color: var(--noche); }
+    .mini.del { background: #fff; color: #a03b2c; border: 1px solid #e3c2bb; }
+    .barra { height: 5px; background: #e3ecec; border-radius: 5px; overflow: hidden; margin-top: 8px; display: none; }
+    .barra span { display: block; height: 100%; width: 0; background: var(--dorado); transition: width .2s; }
+    details { margin-top: 12px; }
+    summary { cursor: pointer; font-size: .82rem; font-weight: 500; color: var(--petroleo); padding: 6px 0; }
+    .tabs { display: flex; gap: 6px; margin-top: 10px; }
+    .tabs button { border: 1px solid #cfdcdc; background: #fff; border-radius: 99px; padding: 5px 12px; font-size: .75rem; }
+    .tabs button.on { background: var(--azul); color: #fff; border-color: var(--azul); }
+    .guardar { position: sticky; bottom: calc(12px + env(safe-area-inset-bottom)); display: flex; justify-content: center; margin-top: 10px; z-index: 5; }
+    .toast { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); background: var(--noche); color: #fff; padding: 12px 18px; border-radius: 12px; font-size: .85rem; opacity: 0; transition: opacity .3s; z-index: 99; max-width: 90vw; text-align: center; }
+    .toast.on { opacity: 1; }
+    .switch { display: flex; align-items: center; gap: 8px; font-size: .85rem; margin-top: 10px; color: var(--tinta); }
+    .switch input { width: 18px; height: 18px; accent-color: var(--petroleo); }
+    #login { max-width: 420px; margin: 40px auto; }
+    @media (max-width: 520px) { .dia-adm { grid-template-columns: 1fr; } .dia-adm .foto { width: 100%; height: 170px; } }
+  </style>
+</head>
+<body>
+  <div class="adm-top">
+    <a class="marca" href="/">VOLVER AL <span>UNO</span></a>
+    <h1>Panel de Tatiana</h1>
+    <p>Sube el audio y la foto de cada encuentro y ajusta los textos. Los cambios se ven de inmediato en la app.</p>
+  </div>
+
+  <div class="wrap">
+    <div id="login" class="card">
+      <h2>Entrar</h2>
+      <p class="ayuda">Escribe tu PIN de administradora.</p>
+      <input type="password" id="pin" inputmode="numeric" autocomplete="current-password" placeholder="PIN">
+      <p style="margin-top:14px"><button class="btn dark" id="entrar">Entrar</button></p>
+      <p class="ayuda" id="login-msg" style="margin-top:10px"></p>
+    </div>
+
+    <div id="panel" hidden>
+      <div class="card">
+        <h2>Cómo subir los audios</h2>
+        <p class="ayuda">Cada día puede llevar <b>un audio completo de 15 minutos</b> (con los 12 minutos de silencio ya incluidos), o <b>dos audios cortos</b>: el de <i>inicio</i> (apertura + bienvenida + preparación, unos 2 min 15 s) y el de <i>cierre</i> (integración + firma, unos 45 s). Con los dos cortos, la app pone sola los 12 minutos de silencio digital absoluto en el medio: pesan mucho menos y el silencio queda perfecto.</p>
+        <p class="ayuda">Formatos: MP3 o M4A. Si un día no tiene audio, la app guía con el texto del guion y mide el silencio igual.</p>
+      </div>
+
+      <div class="card">
+        <h2>Datos generales</h2>
+        <label for="g-wa">WhatsApp de contacto (opcional)</label>
+        <input type="tel" id="g-wa" placeholder="57 300 000 0000">
+        <label class="switch"><input type="checkbox" id="g-tiempo"> Mostrar por defecto el tiempo que falta del silencio</label>
+      </div>
+
+      <div id="dias-adm"></div>
+
+      <div class="guardar"><button class="btn" id="guardar">Guardar textos</button></div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script src="content.js"></script>
+  <script src="common.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
